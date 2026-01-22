@@ -1,10 +1,14 @@
 import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
 import "./App.css";
-import Card from "./Card";
+//instalar mathjs para usar metodo evaluate
 
 const App = () => {
+const [memory, getMemory] = useState(""); //memoria del proceso
+const [input, getInput] = useState('0'); //memoria del calculo
+
+
+
+
   return (
     <div>
       <div className="mb-5">
@@ -12,6 +16,7 @@ const App = () => {
         <h5>Practica de React</h5>
       </div>
       <div>
+        <h6 className="d-flex">Proceso</h6>
         <h5 className="d-flex">Resultado</h5>
         <div className="d-flex ">
           <div className="cuadro1 btn bg-body-tertiary border rounded-0">1</div>
