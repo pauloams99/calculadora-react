@@ -1,26 +1,48 @@
-import { useState } from "react";
+import { memo, useState } from "react";
 import "./App.css";
-import { evaluate } from "mathjs";
+import { create, all } from "mathjs";
 
 const App = () => {
   const [memory, setMemory] = useState(""); //memoria del proceso
-  const [input, setInput] = useState("0"); //memoria del calculo
+  const [input, setInput] = useState(""); //memoria del calculo
+
+  const math = create(all, {
+    number: "BigNumber",
+    precision: 20,
+  });
 
   const escribirNumero = (e) => {
     const valorPulsado = e.target.innerText;
     setMemory((prev) => (prev === "0" ? valorPulsado : prev + valorPulsado));
     console.log(setMemory);
   };
+
+  const igualdad = (e) => {
+    try {
+      const calculo = math.evaluate(memory);
+      setInput(calculo.toString());
+    } catch (error) {
+      setInput("Error");
+      setMemory("");
+      console.error("hubo un fallo en la formula:", error.message);
+    }
+  };
+
+  const borrar = (e) => {
+    setMemory("");
+    setInput("");
+  };
+
   return (
     <div>
-      <div className="mb-5">
+      <div className="mb-5 text-start">
         <h2>Calculadora</h2>
-        <h5>Practica de React</h5>
+        <h5>Práctica de React</h5>
       </div>
 
       <div>
         <h6 className="d-flex">{memory}</h6>
-        <h5 className="d-flex">{input}</h5>
+        <h5 className="d-flex"><strong>{input}</strong></h5>
 
         <div className="d-flex ">
           <button
@@ -29,7 +51,6 @@ const App = () => {
           >
             1
           </button>
-
           <button
             className="cuadro2 btn bg-body-tertiary border rounded-0"
             onClick={escribirNumero}
@@ -49,77 +70,88 @@ const App = () => {
             +
           </button>
         </div>
+
         <div className="d-flex">
-          <div
+          <button
             className="cuadro2 btn bg-body-tertiary border rounded-0"
             onClick={escribirNumero}
           >
             4
-          </div>
-          <div
+          </button>
+          <button
             className="cuadro1 btn bg-body-tertiary border rounded-0"
             onClick={escribirNumero}
           >
             5
-          </div>
-          <div
+          </button>
+          <button
             className="cuadro2 btn bg-body-tertiary border rounded-0"
             onClick={escribirNumero}
           >
             6
-          </div>
-          <div
+          </button>
+          <button
             className="cuadro1 btn bg-dark-subtle border rounded-0"
             onClick={escribirNumero}
           >
             -
-          </div>
+          </button>
         </div>
         <div className="d-flex">
-          <div
-            className="cuadro1 btn bg-body-tertiary border rounded-0"
+          <button
+            className="cuadro2 btn bg-body-tertiary border rounded-0"
             onClick={escribirNumero}
           >
             7
-          </div>
-          <div
-            className="cuadro2 btn bg-body-tertiary border rounded-0"
-            onClick={escribirNumero}
-          >
-            8
-          </div>
-          <div
+          </button>
+          <button
             className="cuadro1 btn bg-body-tertiary border rounded-0"
             onClick={escribirNumero}
           >
-            9
-          </div>
-          <div
-            className="cuadro2 btn bg-dark-subtle border rounded-0"
-            onClick={escribirNumero}
-          >
-            *
-          </div>
-        </div>
-        <div className="d-flex">
-          <div
-            className="igual btn bg-info-subtle border rounded-0"
-            onClick={escribirNumero}
-          >
-            =
-          </div>
-          <div
+            8
+          </button>
+          <button
             className="cuadro2 btn bg-body-tertiary border rounded-0"
             onClick={escribirNumero}
           >
-            0
-          </div>
-          <div
+            9
+          </button>
+          <button
             className="cuadro1 btn bg-dark-subtle border rounded-0"
             onClick={escribirNumero}
           >
+            *
+          </button>
+        </div>
+
+        <div className="d-flex">
+          <button
+            className="igual btn bg-success-subtle border rounded-0"
+            onClick={igualdad}
+          >
+            =
+          </button>
+          <button
+            className="cuadro1 btn bg-body-tertiary border rounded-0"
+            onClick={escribirNumero}
+          >
+            0
+          </button>
+          <button
+            className="cuadro2 btn bg-dark-subtle border rounded-0"
+            onClick={escribirNumero}
+          >
             /
-          </div>
+          </button>
+        </div>
+
+        <div className="d-flex">
+          <button
+            className="clear btn bg-danger border rounded-0 text-center rounded-5 mt-1 text-white"
+            onClick={borrar}
+          >
+            <strong>AC</strong>
+          </button>
         </div>
       </div>
     </div>
